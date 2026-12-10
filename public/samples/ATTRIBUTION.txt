@@ -1,0 +1,10 @@
+Dashcam Recording (urban).ogv
+Author: Fernost
+Source: https://commons.wikimedia.org/wiki/File:Dashcam_Recording_(urban).ogv
+License: CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+Original publication: 2013. Wikimedia Commons 480p VP9 transcode downloaded 2026-12-10.
+Local file: dashcam-urban-cc0.webm (20,556,621 bytes)
+SHA-256: FA90043B949A468A4669CF68294C313DB40AD1403EBD785DDFC4E7BD5206AF7F
+No content edits made. Frames are sampled only for analysis; original video is preserved.
+Road-facing only; no cabin view, vehicle telemetry, or certified grading reference.
+Foreign road conditions; this is NOT an example of correct driving under Japanese exam rules.

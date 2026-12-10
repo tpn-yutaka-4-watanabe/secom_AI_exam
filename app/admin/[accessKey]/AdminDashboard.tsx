@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import Link from "next/link";
 import { filterSubmissions, submissionDateJst, submissionDateOptions } from "@/lib/submission-dates";
 import type {
   BrainAttempt,
@@ -206,7 +207,7 @@ export function AdminDashboard({ accessKey }: { accessKey: string }) {
     <main className="admin-page">
       <header className="admin-header">
         <div className="admin-brand"><span>G4</span><strong>グレード4認定試験 <small>管理画面</small></strong></div>
-        <div className="admin-tool-actions"><button className="secondary-button small" onClick={() => void signIn()} disabled={loading}>結果を更新</button><button className="primary-button small" onClick={downloadExcel} disabled={exporting || !filtered.length}>{exporting ? "出力中…" : `表示中の${filtered.length}件をExcel出力`}</button><button className="secondary-button small" onClick={() => setAuthenticated(false)}>ログアウト</button></div>
+        <div className="admin-tool-actions"><Link className="secondary-button small" href={`/admin/${encodeURIComponent(accessKey)}/drive-review`}>運転映像AIレビュー（検証版）</Link><button className="secondary-button small" onClick={() => void signIn()} disabled={loading}>結果を更新</button><button className="primary-button small" onClick={downloadExcel} disabled={exporting || !filtered.length}>{exporting ? "出力中…" : `表示中の${filtered.length}件をExcel出力`}</button><button className="secondary-button small" onClick={() => setAuthenticated(false)}>ログアウト</button></div>
       </header>
 
       <section className="admin-summary">
