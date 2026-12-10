@@ -6,7 +6,8 @@ import type { GeminiJobView } from "@/lib/gemini-drive-contract";
 import type { DriveReview } from "@/lib/drive-review-contract";
 import styles from "./drive-review.module.css";
 
-type Config = { configured: boolean; model: string; provider: string; chunkBytes: number; maxUploadBytes: number; sample: { url: string; title: string; sourceUrl: string; author: string; license: string } };
+type SavedSample = { id: string; url: string; filename: string; title: string; sourceUrl: string; author: string; license: string };
+type Config = { configured: boolean; model: string; provider: string; chunkBytes: number; maxUploadBytes: number; savedSamples: SavedSample[] };
 type Media = { file: File; url: string; duration: number };
 type UploadSession = { fingerprint: string; requestId: string; roadId?: string; cabinId?: string };
 const apiPath = "/api/admin/drive-review/gemini";
@@ -19,6 +20,8 @@ export function GeminiReviewClient({ accessKey }: { accessKey: string }) {
   const [road, setRoad] = useState<Media | null>(null), [cabin, setCabin] = useState<Media | null>(null);
   const [title, setTitle] = useState("運転映像の検証"), [start, setStart] = useState(0), [end, setEnd] = useState(600), [offset, setOffset] = useState(0), [consent, setConsent] = useState(false);
   const [job, setJob] = useState<GeminiJobView | null>(null), [receipt, setReceipt] = useState(""), [mediaJobId, setMediaJobId] = useState<string | null>(null);
+  const [savedSample, setSavedSample] = useState(false);
+  const [sampleId, setSampleId] = useState("wintry"), [sampleSource, setSampleSource] = useState<SavedSample | null>(null);
   const [busy, setBusy] = useState(false), [progress, setProgress] = useState(""), [error, setError] = useState("");
   const roadVideo = useRef<HTMLVideoElement>(null), cabinVideo = useRef<HTMLVideoElement>(null), urls = useRef(new Set<string>()), session = useRef<UploadSession | null>(null);
   const running = job && ["initializing", "queued", "processing"].includes(job.state) && !job.interrupted;
@@ -50,11 +53,20 @@ export function GeminiReviewClient({ accessKey }: { accessKey: string }) {
     const old = view === "road" ? road : cabin; if (old) { URL.revokeObjectURL(old.url); urls.current.delete(old.url); }
     const url = URL.createObjectURL(file); urls.current.add(url);
     if (view === "road") { setRoad({ file, url, duration: 0 }); setStart(0); setEnd(600); } else setCabin({ file, url, duration: 0 });
-    setMediaJobId(null); setConsent(false); session.current = null; setError("");
+    setMediaJobId(null); setJob(null); setReceipt(""); setSavedSample(false); setSampleSource(null); setConsent(false); session.current = null; setError("");
   }
   async function sample() {
-    if (!config) return; setBusy(true); setError(""); setProgress("公開サンプルを読み込んでいます");
-    try { const response = await fetch(config.sample.url); if (!response.ok) throw new Error("サンプルを取得できません。"); choose("road", new File([await response.blob()], "dashcam-urban-cc0.webm", { type: "video/webm" })); }
+    if (!config) return; setBusy(true); setError(""); setProgress("公開サンプルと保存済み採点結果を読み込んでいます");
+    try {
+      const source = config.savedSamples.find(s => s.id === sampleId);
+      if (!source) throw new Error("サンプルを選んでください。");
+      const data = await api(`?sample=${encodeURIComponent(source.id)}`);
+      if (road) { URL.revokeObjectURL(road.url); urls.current.delete(road.url); }
+      setRoad({ file: new File([], source.filename, { type: "video/webm" }), url: source.url, duration: 0 });
+      if (cabin) { URL.revokeObjectURL(cabin.url); urls.current.delete(cabin.url); setCabin(null); }
+      setStart(0); setEnd(data.job.endSeconds); setOffset(0); setConsent(false); session.current = null;
+      setJob(data.job); setReceipt(data.job.id); setMediaJobId(data.job.id); setSavedSample(true); setSampleSource(source);
+    }
     catch (e) { setError(e instanceof Error ? e.message : "サンプルを取得できません。"); } finally { setBusy(false); setProgress(""); }
   }
   function intervalError() {
@@ -77,7 +89,7 @@ export function GeminiReviewClient({ accessKey }: { accessKey: string }) {
     return created.upload.id as string;
   }
   async function begin(event: FormEvent) {
-    event.preventDefault(); const invalid = intervalError(); if (disabled || invalid || !road || !consent) { if (invalid) setError(invalid); return; }
+    event.preventDefault(); const invalid = intervalError(); if (savedSample || disabled || invalid || !road || !consent) { if (invalid) setError(invalid); return; }
     setBusy(true); setError("");
     const fingerprint = JSON.stringify([road.url, cabin?.url, start, end, offset, title]);
     if (!session.current || session.current.fingerprint !== fingerprint || (job && ["completed", "failed"].includes(job.state))) session.current = { fingerprint, requestId: crypto.randomUUID() };
@@ -87,13 +99,13 @@ export function GeminiReviewClient({ accessKey }: { accessKey: string }) {
       if (cabin) current.cabinId ||= await upload(cabin, "車内映像");
       setReceipt(current.requestId); setProgress("採点の受付番号を発行しています");
       const data = await api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "start", requestId: current.requestId, title, roadUploadId: current.roadId, cabinUploadId: current.cabinId || null, startSeconds: start, endSeconds: end, offsetSeconds: offset }) });
-      setJob(data.job); setMediaJobId(data.job.id);
+      setJob(data.job); setMediaJobId(data.job.id); setSavedSample(false);
     } catch (e) { setError((e instanceof Error ? e.message : "開始できませんでした。") + (current.roadId ? " 採点開始後の通信エラーの場合は、再送の前に受付番号から確認してください。" : "")); }
     finally { setBusy(false); setProgress(""); }
   }
   async function load(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError("");
-    try { const data = await api(`?job=${encodeURIComponent(receipt.trim())}`); setJob(data.job); setMediaJobId(null); }
+    try { const data = await api(`?job=${encodeURIComponent(receipt.trim())}`); setJob(data.job); setMediaJobId(null); setSavedSample(false); }
     catch (e) { setError(e instanceof Error ? e.message : "結果を読み込めません。"); } finally { setBusy(false); }
   }
   function seek(seconds: number) {
@@ -118,16 +130,16 @@ export function GeminiReviewClient({ accessKey }: { accessKey: string }) {
       <section className={styles.inputPanel}><div className={styles.sectionHeading}><span>01</span><div><h2>映像と解析範囲</h2><p>30分以上の動画も自動的に最大10分の区間へ分けて採点します。</p></div></div>
         <form className={styles.form} onSubmit={begin}>
           <label>試行名<input value={title} maxLength={120} onChange={e => setTitle(e.target.value)} disabled={disabled} /></label>
-          <div className={styles.mediaBlock}><h3>前方映像（必須）</h3><div className={styles.mediaActions}><button type="button" disabled={disabled} className={styles.secondary} onClick={() => void sample()}>公開サンプルを読み込む</button><label className={styles.fileButton}>手元の動画を選ぶ<input type="file" accept=".mp4,.webm,.mov,.mpeg,.mpg" disabled={disabled} onChange={e => { choose("road", e.target.files?.[0]); e.target.value = ""; }} /></label></div>{road && <><video ref={roadVideo} src={road.url} controls muted playsInline preload="metadata" aria-label="前方映像" onLoadedMetadata={e => { const d = e.currentTarget.duration; setRoad(v => v ? { ...v, duration: d } : null); if (Number.isFinite(d)) setEnd(d); }} onError={() => setError("前方映像をブラウザーで読み込めません。MP4・WebM等で保存してください。")} /><p className={styles.fileName}>{road.file.name} ／ {clock(road.duration)}</p></>}<p className={styles.help}>サンプルは約2分です。作者 {config.sample.author} ／ {config.sample.license} ／ <a href={config.sample.sourceUrl} target="_blank" rel="noreferrer">配布元</a>。海外映像で、日本の試験の正解例ではありません。</p></div>
+          <div className={styles.mediaBlock}><h3>前方映像（必須）</h3><label>保存済みサンプル<select value={sampleId} disabled={disabled} onChange={e => setSampleId(e.target.value)}>{config.savedSamples.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label><div className={styles.mediaActions}><button type="button" disabled={disabled} className={styles.secondary} onClick={() => void sample()}>サンプル動画と保存済み結果を開く</button><label className={styles.fileButton}>手元の動画を選ぶ<input type="file" accept=".mp4,.webm,.mov,.mpeg,.mpg" disabled={disabled} onChange={e => { choose("road", e.target.files?.[0]); e.target.value = ""; }} /></label></div>{road && <><video ref={roadVideo} src={road.url} controls muted playsInline preload="metadata" aria-label="前方映像" onLoadedMetadata={e => { const d = e.currentTarget.duration; setRoad(v => v ? { ...v, duration: d } : null); if (Number.isFinite(d)) setEnd(d); }} onError={() => setError("前方映像をブラウザーで読み込めません。MP4・WebM等で保存してください。")} /><p className={styles.fileName}>{road.file.name} ／ {clock(road.duration)}</p></>}<p className={styles.help}>サンプルは過去の採点結果を表示し、AIへ再送しません。{sampleSource && <>作者 {sampleSource.author} ／ {sampleSource.license} ／ <a href={sampleSource.sourceUrl} target="_blank" rel="noreferrer">配布元</a>。内容変更なしの480p変換版です。</>}海外映像で、日本の試験の正解例ではありません。約40分の動画はWikimediaから直接再生します。</p></div>
           <div className={styles.mediaBlock}><h3>車内映像（任意）</h3><label className={styles.fileButton}>車内動画を選ぶ<input type="file" accept=".mp4,.webm,.mov,.mpeg,.mpg" disabled={disabled} onChange={e => { choose("cabin", e.target.files?.[0]); e.target.value = ""; }} /></label>{cabin ? <><video ref={cabinVideo} src={cabin.url} controls muted playsInline preload="metadata" aria-label="車内映像" onLoadedMetadata={e => { const d = e.currentTarget.duration; setCabin(v => v ? { ...v, duration: d } : null); }} /><p>{cabin.file.name} ／ {clock(cabin.duration)}</p><label>車内映像の同期ずれ（秒）<input type="number" step="any" value={offset} disabled={disabled} onChange={e => setOffset(Number(e.target.value))} /></label><p className={styles.help}>車内の時刻＝前方の時刻＋この値。</p><button type="button" disabled={disabled} className={styles.textButton} onClick={() => { URL.revokeObjectURL(cabin.url); urls.current.delete(cabin.url); setCabin(null); setMediaJobId(null); session.current = null; }}>車内映像を外す</button></> : <p className={styles.help}>車内映像がなければ車内3項目は判定不可です。</p>}</div>
           <fieldset className={styles.interval} disabled={disabled}><legend>解析範囲（前方動画の秒数）</legend><div className={styles.timeFields}><label>開始（秒）<input type="number" step="any" min={0} value={start} onChange={e => setStart(Number(e.target.value))} /></label><span>→</span><label>終了（秒）<input type="number" step="any" min={0} value={end} onChange={e => setEnd(Number(e.target.value))} /></label></div><p>{clock(start)}〜{clock(end)} ／ {Math.max(0, Math.ceil((end - start) / 600))}区間</p><p className={styles.help}>各10分区間でAI利用料の見込み100円以内。為替・料金変更等による実際の請求額の保証ではなく、Azureの料金は別です。</p>{road && intervalError() && <p className={styles.error}>{intervalError()}</p>}</fieldset>
           <label className={styles.consent}><input type="checkbox" checked={consent} disabled={disabled} onChange={e => setConsent(e.target.checked)} /><span>選択した動画をGoogle Geminiへ転送・解析する権限があることを確認しました。</span></label><p className={styles.help}>転送するのは元動画です。Google側の一時動画は処理後に削除を試みます。Azureへ保存するのは採点結果と進捗です。</p>
-          <button className={styles.primary} disabled={disabled || !config.configured || !consent || Boolean(intervalError())}>{disabled ? "処理しています…" : "動画を転送して採点開始"}</button>{progress && <p role="status">{progress}</p>}
+          <button className={styles.primary} disabled={savedSample || disabled || !config.configured || !consent || Boolean(intervalError())}>{disabled ? "処理しています…" : savedSample ? "新しく採点する場合は手元の動画を選択" : "動画を転送して採点開始"}</button>{progress && <p role="status">{progress}</p>}
         </form>
         <details className={styles.loadSaved} open><summary>受付番号から進捗・保存結果を開く</summary><form onSubmit={load}><label>受付番号<input value={receipt} onChange={e => setReceipt(e.target.value)} required disabled={busy} /></label><button className={styles.secondary} disabled={busy}>進捗・結果を確認</button></form><p>動画転送中は画面を閉じずにお待ちください。採点開始後は受付番号を控えると別の画面から確認できます。</p></details>
       </section>
       <section className={styles.reportPanel}><div className={styles.sectionHeading}><span>02</span><div><h2>観察レポート</h2><p>区間ごとの根拠と、走行全体の暫定集計を確認します。</p></div></div>
-        {job ? <><div className={styles.reportTitle}><h3>{job.title}</h3><button className={styles.secondary} onClick={download}>結果JSONを保存</button></div><p><strong>{states[job.state]}：{job.phase}</strong></p><p>受付番号：<code>{job.id}</code></p><p>AI利用料の参考額・予約額合計：約{job.costJpy.toFixed(2)}円</p>{job.error && <p role="alert" className={styles.error}>{job.error}</p>}{job.interrupted && <p className={styles.error}>処理状況の更新が途切れています。応答不明の採点は二重課金防止のため自動再送しません。完了済みの区間は下から確認できます。</p>}{job.summary && <details className={styles.loadSaved} open><summary>走行全体の暫定集計</summary><p>各項目について、観察できた区間の最低点を採用する暫定方式です。正式な試験基準ではありません。</p>{report(job.summary)}</details>}{job.segments.map(s => <details className={styles.loadSaved} key={s.index} open={job.segments.length === 1}><summary>区間{s.index + 1}：{clock(s.startSeconds)}〜{clock(s.endSeconds)} ／ {s.state === "completed" ? "完了" : s.state === "failed" ? "停止" : s.state === "running" ? "解析中" : "待機"}</summary>{s.error && <p className={styles.error}>{s.error}</p>}{s.review && <><p>モデル：{s.review.modelVersion} ／ 参考費用：約{s.review.cost?.estimatedActualJpy}円 ／ {s.review.cost?.attempts}試行</p>{report(s.review.result)}</>}</details>)}</> : <div className={styles.emptyReport}><h3>動画を選んで採点を開始</h3><p>10分ごとの採点候補と元動画の根拠時刻がここに表示されます。</p><p>長い動画もアップロードは各カメラ1回です。</p></div>}
+        {job ? <><div className={styles.reportTitle}><h3>{job.title}</h3><button className={styles.secondary} onClick={download}>結果JSONを保存</button></div><p><strong>{states[job.state]}：{job.phase}</strong></p><p>受付番号：<code>{job.id}</code></p>{savedSample && <p role="status" className={styles.notice}>保存済みの検証結果を表示しています。AIへの送信・再採点は行っていません。追加のAI利用料はかかりません。</p>}<p>{savedSample ? "検証時のAI利用料の参考額" : "AI利用料の参考額・予約額合計"}：約{job.costJpy.toFixed(2)}円</p>{job.error && <p role="alert" className={styles.error}>{job.error}</p>}{job.interrupted && <p className={styles.error}>処理状況の更新が途切れています。応答不明の採点は二重課金防止のため自動再送しません。完了済みの区間は下から確認できます。</p>}{job.summary && <details className={styles.loadSaved} open><summary>走行全体の暫定集計</summary><p>各項目について、観察できた区間の最低点を採用する暫定方式です。正式な試験基準ではありません。</p>{report(job.summary)}</details>}{job.segments.map(s => <details className={styles.loadSaved} key={s.index} open={job.segments.length === 1}><summary>区間{s.index + 1}：{clock(s.startSeconds)}〜{clock(s.endSeconds)} ／ {s.state === "completed" ? "完了" : s.state === "failed" ? "停止" : s.state === "running" ? "解析中" : "待機"}</summary>{s.error && <p className={styles.error}>{s.error}</p>}{s.review && <><p>モデル：{s.review.modelVersion} ／ 参考費用：約{s.review.cost?.estimatedActualJpy}円 ／ {s.review.cost?.attempts}試行</p>{report(s.review.result)}</>}</details>)}</> : <div className={styles.emptyReport}><h3>サンプルの保存結果を見る・動画を採点する</h3><p>公開サンプルは保存済みの検証結果を表示します。新しいAI採点は実行しません。</p><p>10分ごとの採点候補と元動画の根拠時刻がここに表示されます。</p><p>長い動画もアップロードは各カメラ1回です。</p></div>}
       </section>
     </div>
   </main>;

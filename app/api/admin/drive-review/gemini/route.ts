@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { DRIVE_SAMPLE } from "@/lib/drive-review-contract";
 import { GEMINI_CHUNK_BYTES, geminiJobView, type GeminiDriveJob } from "@/lib/gemini-drive-contract";
+import { GEMINI_SAVED_SAMPLES } from "@/lib/gemini-drive-samples";
 import { createGeminiUpload, geminiConfiguration, getGeminiUpload, safeUpload, uploadGeminiChunk } from "@/lib/gemini-drive-api";
 import { createGeminiJob, runGeminiJob } from "@/lib/gemini-drive";
 import { readGeminiRecord } from "@/lib/gemini-drive-store";
@@ -24,6 +25,12 @@ export async function GET(request: Request) {
   if (!isAdminRequest(request.headers)) return Response.json({ error: "管理者認証に失敗しました。" }, { status: 401 });
   try {
     const query = new URL(request.url).searchParams, jobId = query.get("job"), uploadId = query.get("upload");
+    const sampleId = query.get("sample");
+    if (sampleId) {
+      const sample = GEMINI_SAVED_SAMPLES.find(s => s.id === sampleId);
+      if (!sample) return Response.json({ error: "サンプルが見つかりません。" }, { status: 404 });
+      return Response.json({ job: sample.job }, { headers: { "Cache-Control": "no-store" } });
+    }
     if (jobId) {
       const record = await readGeminiRecord<GeminiDriveJob>("jobs", jobId);
       if (!record) return Response.json({ error: "受付番号が見つかりません。" }, { status: 404 });
@@ -31,7 +38,7 @@ export async function GET(request: Request) {
       return Response.json({ job: geminiJobView(record.data) }, { headers: { "Cache-Control": "no-store" } });
     }
     if (uploadId) return Response.json({ upload: safeUpload((await getGeminiUpload(uploadId)).data) });
-    return Response.json({ ...geminiConfiguration(), sample: DRIVE_SAMPLE, chunkBytes: GEMINI_CHUNK_BYTES });
+    return Response.json({ ...geminiConfiguration(), sample: DRIVE_SAMPLE, savedSamples: GEMINI_SAVED_SAMPLES.map(({ job: _job, ...sample }) => { void _job; return sample; }), chunkBytes: GEMINI_CHUNK_BYTES });
   } catch (error) { return failure(error); }
 }
 export async function POST(request: Request) {

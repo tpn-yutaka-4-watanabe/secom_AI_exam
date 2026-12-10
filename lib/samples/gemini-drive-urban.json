@@ -1,0 +1,411 @@
+{
+  "id": "1547ab54-1a89-49a6-b1b5-8283f3155370",
+  "title": "本番接続確認・公開2分サンプル",
+  "createdAt": "2026-12-10T10:44:10.713Z",
+  "updatedAt": "2026-12-10T10:44:39.081Z",
+  "state": "completed",
+  "phase": "完了",
+  "offsetSeconds": 0,
+  "startSeconds": 0,
+  "endSeconds": 120,
+  "segments": [
+    {
+      "index": 0,
+      "startSeconds": 0,
+      "endSeconds": 120,
+      "state": "completed",
+      "reservedJpy": 8.24,
+      "review": {
+        "id": "642ab8cc-1f9f-4ace-9248-907f90105e47",
+        "createdAt": "2026-12-10T10:44:39.048Z",
+        "title": "本番接続確認・公開2分サンプル（区間1）",
+        "startSeconds": 0,
+        "endSeconds": 120,
+        "road": {
+          "filename": "dashcam-urban-cc0.webm",
+          "source": "upload",
+          "durationSeconds": 120
+        },
+        "cabin": null,
+        "frameCount": 120,
+        "model": "gemini-4-hydrogen",
+        "modelVersion": "gemini-4-hydrogen",
+        "provider": "Google Gemini",
+        "rubricVersion": "drive-video-gemini-poc-20261210-v1",
+        "result": {
+          "criteria": [
+            {
+              "id": "D01",
+              "title": "車線内での走行",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-49000",
+                  "timeSeconds": 49,
+                  "view": "road",
+                  "description": "車線内の適切な位置を走行している"
+                },
+                {
+                  "frameId": "road-time-64000",
+                  "timeSeconds": 64,
+                  "view": "road",
+                  "description": "右折レーン内をふらつきなく走行している"
+                },
+                {
+                  "frameId": "road-time-75000",
+                  "timeSeconds": 75,
+                  "view": "road",
+                  "description": "直進車線内を安定して走行している"
+                },
+                {
+                  "frameId": "road-time-111000",
+                  "timeSeconds": 111,
+                  "view": "road",
+                  "description": "ランプ内の車線に沿って走行している"
+                }
+              ],
+              "comment": "区間全体を通じて、車線や道路の範囲内で安定した走行が確認できた。"
+            },
+            {
+              "id": "D02",
+              "title": "前方車両への配慮",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-85000",
+                  "timeSeconds": 85,
+                  "view": "road",
+                  "description": "前方を走行する車両に対して無理な接近をせず走行している"
+                },
+                {
+                  "frameId": "road-time-117000",
+                  "timeSeconds": 117,
+                  "view": "road",
+                  "description": "本線合流後、前方の銀色車両と適切な車間を保って追従している"
+                }
+              ],
+              "comment": "前方車両への明らかな接近は見られず、落ち着いた追従状況が確認できた。"
+            },
+            {
+              "id": "D03",
+              "title": "歩行者・自転車への配慮",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_applicable",
+              "evidence": [
+                {
+                  "frameId": "road-time-42000",
+                  "timeSeconds": 42,
+                  "view": "road",
+                  "description": "右側のバス停付近に歩行者が写っている"
+                },
+                {
+                  "frameId": "road-time-90000",
+                  "timeSeconds": 90,
+                  "view": "road",
+                  "description": "右側の歩道上に歩行者が写っている"
+                }
+              ],
+              "comment": "歩道上等に歩行者が写る場面はあるが、自車と交錯する状況や具体的な対応を要する場面は確認できなかった。"
+            },
+            {
+              "id": "D04",
+              "title": "交差点・合流場面での動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-37000",
+                  "timeSeconds": 37,
+                  "view": "road",
+                  "description": "通路出口から道路へスムーズに進入している"
+                },
+                {
+                  "frameId": "road-time-69000",
+                  "timeSeconds": 69,
+                  "view": "road",
+                  "description": "交差点で無理のない軌跡で右折している"
+                },
+                {
+                  "frameId": "road-time-91000",
+                  "timeSeconds": 91,
+                  "view": "road",
+                  "description": "交差点で右折レーンから安定して右折している"
+                },
+                {
+                  "frameId": "road-time-116000",
+                  "timeSeconds": 116,
+                  "view": "road",
+                  "description": "合流車線から本線へスムーズに合流している"
+                }
+              ],
+              "comment": "駐車場出口からの進入、交差点での右折、本線への合流いずれも安定した動きが確認できた。"
+            },
+            {
+              "id": "D05",
+              "title": "信号・停止線付近の動き",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [
+                {
+                  "frameId": "road-time-67000",
+                  "timeSeconds": 67,
+                  "view": "road",
+                  "description": "交差点の信号が逆光および低解像度のため、自車に適用される矢印等の詳細が明瞭に読み取れない"
+                },
+                {
+                  "frameId": "road-time-90000",
+                  "timeSeconds": 90,
+                  "view": "road",
+                  "description": "強い逆光により信号灯火の詳細が判別しづらい"
+                }
+              ],
+              "comment": "逆光や低解像度のため、交差点における自車に適用される信号表示の詳細が明瞭に読み取れず判定不可。"
+            },
+            {
+              "id": "D06",
+              "title": "シートベルトの見える着用状態",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D07",
+              "title": "運転中の端末操作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D08",
+              "title": "頭部の向きによる確認動作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            }
+          ],
+          "summary": "駐車場からの出庫、一般道の走行および右折、本線への合流まで、確認できる範囲で車線維持や前方車両との距離、合流の動きは安定していた。一方、信号の詳細は逆光や低解像度のため判定できず、車内項目は映像がないため判定不可とした。",
+          "limitations": [
+            "1fpsの低解像度映像であるため、フレーム間の細かな挙動や信号灯火・標識の細部は補完できない",
+            "強い逆光により一部の信号表示が明瞭に読み取れない",
+            "車内映像がないためD06からD08の運転者側の動作は観察できない",
+            "1fps・低解像度の動画解析です。根拠を元動画で確認してください。",
+            "試作の採点候補です。完全停止・正確な速度・視線等は確定しません。",
+            "車内映像がないため車内3項目は判定不可です。"
+          ],
+          "observedScore": 15,
+          "observedMaxScore": 15,
+          "fullMaxScore": 40,
+          "needsHumanReview": true
+        },
+        "storage": {
+          "saved": true
+        },
+        "usage": {
+          "inputTokens": 14172,
+          "outputTokens": 2155,
+          "elapsedMs": 16932
+        },
+        "cost": {
+          "estimatedActualJpy": 8.24,
+          "estimatedMaxJpy": 13.92,
+          "inputTokens": 14172,
+          "outputTokens": 2155,
+          "attempts": 1,
+          "fxJpyPerUsd": 200,
+          "taxMultiplier": 1.1,
+          "note": "公開単価・1ドル200円・税10%で推計。推論トークンと再試行分を含みます。請求額の保証ではなく、Azureの料金は別です。"
+        }
+      }
+    }
+  ],
+  "costJpy": 8.24,
+  "summary": {
+    "criteria": [
+      {
+        "id": "D01",
+        "title": "車線内での走行",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-49000",
+            "timeSeconds": 49,
+            "view": "road",
+            "description": "車線内の適切な位置を走行している"
+          },
+          {
+            "frameId": "road-time-64000",
+            "timeSeconds": 64,
+            "view": "road",
+            "description": "右折レーン内をふらつきなく走行している"
+          },
+          {
+            "frameId": "road-time-75000",
+            "timeSeconds": 75,
+            "view": "road",
+            "description": "直進車線内を安定して走行している"
+          },
+          {
+            "frameId": "road-time-111000",
+            "timeSeconds": 111,
+            "view": "road",
+            "description": "ランプ内の車線に沿って走行している"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。区間全体を通じて、車線や道路の範囲内で安定した走行が確認できた。"
+      },
+      {
+        "id": "D02",
+        "title": "前方車両への配慮",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-85000",
+            "timeSeconds": 85,
+            "view": "road",
+            "description": "前方を走行する車両に対して無理な接近をせず走行している"
+          },
+          {
+            "frameId": "road-time-117000",
+            "timeSeconds": 117,
+            "view": "road",
+            "description": "本線合流後、前方の銀色車両と適切な車間を保って追従している"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。前方車両への明らかな接近は見られず、落ち着いた追従状況が確認できた。"
+      },
+      {
+        "id": "D03",
+        "title": "歩行者・自転車への配慮",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_applicable",
+        "evidence": [
+          {
+            "frameId": "road-time-42000",
+            "timeSeconds": 42,
+            "view": "road",
+            "description": "右側のバス停付近に歩行者が写っている"
+          },
+          {
+            "frameId": "road-time-90000",
+            "timeSeconds": 90,
+            "view": "road",
+            "description": "右側の歩道上に歩行者が写っている"
+          }
+        ],
+        "comment": "採点できる場面を確認できませんでした。"
+      },
+      {
+        "id": "D04",
+        "title": "交差点・合流場面での動き",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-37000",
+            "timeSeconds": 37,
+            "view": "road",
+            "description": "通路出口から道路へスムーズに進入している"
+          },
+          {
+            "frameId": "road-time-69000",
+            "timeSeconds": 69,
+            "view": "road",
+            "description": "交差点で無理のない軌跡で右折している"
+          },
+          {
+            "frameId": "road-time-91000",
+            "timeSeconds": 91,
+            "view": "road",
+            "description": "交差点で右折レーンから安定して右折している"
+          },
+          {
+            "frameId": "road-time-116000",
+            "timeSeconds": 116,
+            "view": "road",
+            "description": "合流車線から本線へスムーズに合流している"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。駐車場出口からの進入、交差点での右折、本線への合流いずれも安定した動きが確認できた。"
+      },
+      {
+        "id": "D05",
+        "title": "信号・停止線付近の動き",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [
+          {
+            "frameId": "road-time-67000",
+            "timeSeconds": 67,
+            "view": "road",
+            "description": "交差点の信号が逆光および低解像度のため、自車に適用される矢印等の詳細が明瞭に読み取れない"
+          },
+          {
+            "frameId": "road-time-90000",
+            "timeSeconds": 90,
+            "view": "road",
+            "description": "強い逆光により信号灯火の詳細が判別しづらい"
+          }
+        ],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D06",
+        "title": "シートベルトの見える着用状態",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D07",
+        "title": "運転中の端末操作",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D08",
+        "title": "頭部の向きによる確認動作",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      }
+    ],
+    "observedScore": 15,
+    "observedMaxScore": 15,
+    "fullMaxScore": 40,
+    "needsHumanReview": true,
+    "summary": "1区間のうち1区間を採点。全体の暫定項目点は、観察できた区間の最低点を使用します。区間の点数を合算して同じ行動を繰り返し減点する方式ではありません。",
+    "limitations": [
+      "正式な採点基準ではなく、区間内の最も低い項目点を使った暫定集計です。",
+      "判定不可の区間があっても他区間の観察点は表示します。全区間の達成を意味しません。",
+      "全区間の元動画と根拠を試験官が確認してください。"
+    ]
+  },
+  "interrupted": false
+}

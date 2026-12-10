@@ -1,0 +1,1230 @@
+{
+  "id": "190f16b5-1373-420d-b2ae-4f19a86214f6",
+  "title": "長尺検証・Wintry Dashcam／brownpau・CC BY 3.0",
+  "createdAt": "2026-12-10T10:33:09.554Z",
+  "updatedAt": "2026-12-10T10:37:46.634Z",
+  "state": "completed",
+  "phase": "完了",
+  "offsetSeconds": 0,
+  "startSeconds": 0,
+  "endSeconds": 2380,
+  "segments": [
+    {
+      "index": 0,
+      "startSeconds": 0,
+      "endSeconds": 600,
+      "state": "completed",
+      "reservedJpy": 19.08,
+      "review": {
+        "id": "fc78496f-3322-4713-87cc-d1d6a401cbeb",
+        "createdAt": "2026-12-10T10:35:55.895Z",
+        "title": "長尺検証・Wintry Dashcam／brownpau・CC BY 3.0（区間1）",
+        "startSeconds": 0,
+        "endSeconds": 600,
+        "road": {
+          "filename": "wintry-dashcam-480p.webm",
+          "source": "upload",
+          "durationSeconds": 2380
+        },
+        "cabin": null,
+        "frameCount": 600,
+        "model": "gemini-4-hydrogen",
+        "modelVersion": "gemini-4-hydrogen",
+        "provider": "Google Gemini",
+        "rubricVersion": "drive-video-gemini-poc-20261210-v1",
+        "result": {
+          "criteria": [
+            {
+              "id": "D01",
+              "title": "車線内での走行",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-15000",
+                  "timeSeconds": 15,
+                  "view": "road",
+                  "description": "片側複数車線の道路において、車線内を安定して走行している。"
+                },
+                {
+                  "frameId": "road-time-45000",
+                  "timeSeconds": 45,
+                  "view": "road",
+                  "description": "左側の黄色実線と右側の白色破線の間をふらつきなく走行している。"
+                },
+                {
+                  "frameId": "road-time-400000",
+                  "timeSeconds": 400,
+                  "view": "road",
+                  "description": "雨天時でも車線中央付近を維持して安定走行している。"
+                }
+              ],
+              "comment": "区間全体を通して車線内での安定した走行が確認できた。"
+            },
+            {
+              "id": "D02",
+              "title": "前方車両への配慮",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-10000",
+                  "timeSeconds": 10,
+                  "view": "road",
+                  "description": "前方車両に対して十分な距離を保って走行している。"
+                },
+                {
+                  "frameId": "road-time-506000",
+                  "timeSeconds": 506,
+                  "view": "road",
+                  "description": "前方の黒いSUVの減速に伴い、自車も減速して適切な車間距離を保っている。"
+                },
+                {
+                  "frameId": "road-time-570000",
+                  "timeSeconds": 570,
+                  "view": "road",
+                  "description": "前方車両と安全な距離を維持しながら追従走行している。"
+                }
+              ],
+              "comment": "前方車両の減速時にも適切な距離を保っており、危険な接近は見られない。"
+            },
+            {
+              "id": "D03",
+              "title": "歩行者・自転車への配慮",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_applicable",
+              "evidence": [],
+              "comment": "区間全体を通して、自車の進路付近や交差点に歩行者・自転車との関わりが生じる場面が確認できなかった。"
+            },
+            {
+              "id": "D04",
+              "title": "交差点・合流場面での動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-38000",
+                  "timeSeconds": 38,
+                  "view": "road",
+                  "description": "左車線へ円滑に進路変更を行っている。"
+                },
+                {
+                  "frameId": "road-time-164000",
+                  "timeSeconds": 164,
+                  "view": "road",
+                  "description": "交差点を通過し、合流・分岐路へ安定して進入している。"
+                },
+                {
+                  "frameId": "road-time-337000",
+                  "timeSeconds": 337,
+                  "view": "road",
+                  "description": "交差点を安定した速度と進路で通過している。"
+                }
+              ],
+              "comment": "車線変更や交差点の通過において、無理のない安定した動きが確認できた。"
+            },
+            {
+              "id": "D05",
+              "title": "信号・停止線付近の動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-100000",
+                  "timeSeconds": 100,
+                  "view": "road",
+                  "description": "自車車線に対応する赤信号に従い、停止線の手前で停止している。"
+                },
+                {
+                  "frameId": "road-time-161000",
+                  "timeSeconds": 161,
+                  "view": "road",
+                  "description": "自車車線に対応する信号が青（緑色）に変わってから発進している。"
+                },
+                {
+                  "frameId": "road-time-230000",
+                  "timeSeconds": 230,
+                  "view": "road",
+                  "description": "青（緑色）信号を確認して交差点を通過している。"
+                },
+                {
+                  "frameId": "road-time-538000",
+                  "timeSeconds": 538,
+                  "view": "road",
+                  "description": "青（緑色）信号に従って交差点を通過している。"
+                }
+              ],
+              "comment": "自車に適用される信号の灯火色が明瞭に視認でき、赤信号での停止および青信号での発進・通過が適切に行われている。"
+            },
+            {
+              "id": "D06",
+              "title": "シートベルトの見える着用状態",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D07",
+              "title": "運転中の端末操作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D08",
+              "title": "頭部の向きによる確認動作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            }
+          ],
+          "summary": "雨天時の複数車線道路および交差点を含む走行区間において、車線維持、前方車両への配慮、信号遵守、交差点通過はいずれも安定して適切に行われている。歩行者・自転車との関わりがある場面は確認できず、車内映像がないため運転者の動作に関する項目は評価対象外とした。",
+          "limitations": [
+            "1fpsの間引き映像であるため、フレーム間の詳細な挙動や完全停止の正確な継続時間は断定できない。",
+            "車内映像が存在しないため、シートベルト着用状態、端末操作、頭部の向きによる確認動作は評価できない。",
+            "速度や車間距離の計測値（GPS・テレメトリ等）がないため、正確な数値に基づく評価は行っていない。",
+            "1fps・低解像度の動画解析です。根拠を元動画で確認してください。",
+            "試作の採点候補です。完全停止・正確な速度・視線等は確定しません。",
+            "車内映像がないため車内3項目は判定不可です。"
+          ],
+          "observedScore": 20,
+          "observedMaxScore": 20,
+          "fullMaxScore": 40,
+          "needsHumanReview": true
+        },
+        "storage": {
+          "saved": true
+        },
+        "usage": {
+          "inputTokens": 45372,
+          "outputTokens": 2487,
+          "elapsedMs": 41667
+        },
+        "cost": {
+          "estimatedActualJpy": 19.08,
+          "estimatedMaxJpy": 25.68,
+          "inputTokens": 45372,
+          "outputTokens": 2487,
+          "attempts": 1,
+          "fxJpyPerUsd": 200,
+          "taxMultiplier": 1.1,
+          "note": "公開単価・1ドル200円・税10%で推計。推論トークンと再試行分を含みます。請求額の保証ではなく、Azureの料金は別です。"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "startSeconds": 600,
+      "endSeconds": 1200,
+      "state": "completed",
+      "reservedJpy": 18.67,
+      "review": {
+        "id": "28f04a27-e9d0-4d84-a70b-398fdaa426b9",
+        "createdAt": "2026-12-10T10:36:32.077Z",
+        "title": "長尺検証・Wintry Dashcam／brownpau・CC BY 3.0（区間2）",
+        "startSeconds": 600,
+        "endSeconds": 1200,
+        "road": {
+          "filename": "wintry-dashcam-480p.webm",
+          "source": "upload",
+          "durationSeconds": 2380
+        },
+        "cabin": null,
+        "frameCount": 600,
+        "model": "gemini-4-hydrogen",
+        "modelVersion": "gemini-4-hydrogen",
+        "provider": "Google Gemini",
+        "rubricVersion": "drive-video-gemini-poc-20261210-v1",
+        "result": {
+          "criteria": [
+            {
+              "id": "D01",
+              "title": "車線内での走行",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-610000",
+                  "timeSeconds": 610,
+                  "view": "road",
+                  "description": "左側車線の白線と黄線の内側を安定して走行している。"
+                },
+                {
+                  "frameId": "road-time-710000",
+                  "timeSeconds": 710,
+                  "view": "road",
+                  "description": "右側車線へ移動した後も、車線の中央付近を安定して維持している。"
+                },
+                {
+                  "frameId": "road-time-960000",
+                  "timeSeconds": 960,
+                  "view": "road",
+                  "description": "前方に赤色車両がいる状況でも、車線内でふらつきなく走行している。"
+                },
+                {
+                  "frameId": "road-time-1140000",
+                  "timeSeconds": 1140,
+                  "view": "road",
+                  "description": "渋滞による減速時も車線内の位置を保っている。"
+                }
+              ],
+              "comment": "区間全体を通して車線内の位置が安定しており、ふらつきや逸脱は見られません。"
+            },
+            {
+              "id": "D02",
+              "title": "前方車両への配慮",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-968000",
+                  "timeSeconds": 968,
+                  "view": "road",
+                  "description": "前方の赤色車両が制動灯を点灯させて減速した際、急接近することなく車間を保っている。"
+                },
+                {
+                  "frameId": "road-time-1140000",
+                  "timeSeconds": 1140,
+                  "view": "road",
+                  "description": "前方車両の減速・停止に合わせて車間を維持しながら追従している。"
+                },
+                {
+                  "frameId": "road-time-1175000",
+                  "timeSeconds": 1175,
+                  "view": "road",
+                  "description": "前方車両の後ろで安全な距離を保って待機している。"
+                }
+              ],
+              "comment": "前方車両の減速や渋滞に合わせて適切に車間を保っており、明らかな接近は見られません。"
+            },
+            {
+              "id": "D03",
+              "title": "歩行者・自転車への配慮",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_applicable",
+              "evidence": [],
+              "comment": "本区間において歩行者や自転車との関わりが確認できる場面はありませんでした。"
+            },
+            {
+              "id": "D04",
+              "title": "交差点・合流場面での動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-661000",
+                  "timeSeconds": 661,
+                  "view": "road",
+                  "description": "交差点を安定した速度と進路で通過している。"
+                },
+                {
+                  "frameId": "road-time-670000",
+                  "timeSeconds": 670,
+                  "view": "road",
+                  "description": "交差点通過後に右側車線へ円滑に進路変更している。"
+                },
+                {
+                  "frameId": "road-time-907000",
+                  "timeSeconds": 907,
+                  "view": "road",
+                  "description": "交差点を通過する際、周囲車両と交錯することなく進行している。"
+                }
+              ],
+              "comment": "交差点の通過や車線変更において、周囲の車両と干渉しない安定した動きが確認できます。"
+            },
+            {
+              "id": "D05",
+              "title": "信号・停止線付近の動き",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "雨天および低解像度のため、信号機の灯火色や自車線に適用される矢印・進行方向の表示を明瞭に読み取ることができません。"
+            },
+            {
+              "id": "D06",
+              "title": "シートベルトの見える着用状態",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像がないため評価できません。"
+            },
+            {
+              "id": "D07",
+              "title": "運転中の端末操作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像がないため評価できません。"
+            },
+            {
+              "id": "D08",
+              "title": "頭部の向きによる確認動作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像がないため評価できません。"
+            }
+          ],
+          "summary": "雨天の幹線道路において、車線内の走行位置、前方車両への追従、交差点や進路変更時の動きは安定していました。信号表示の細部や車内の状況については映像の制約により判定できませんでした。",
+          "limitations": [
+            "1fpsの間引き映像かつ低解像度であるため、フレーム間の細かな挙動や信号機の矢印表示等の判別が困難です。",
+            "車内映像が提供されていないため、シートベルト着用、端末操作、頭部の確認動作（D06〜D08）は評価対象外としています。",
+            "速度や正確な車間距離を計測するテレメトリ情報はありません。",
+            "1fps・低解像度の動画解析です。根拠を元動画で確認してください。",
+            "試作の採点候補です。完全停止・正確な速度・視線等は確定しません。",
+            "車内映像がないため車内3項目は判定不可です。"
+          ],
+          "observedScore": 15,
+          "observedMaxScore": 15,
+          "fullMaxScore": 40,
+          "needsHumanReview": true
+        },
+        "storage": {
+          "saved": true
+        },
+        "usage": {
+          "inputTokens": 45375,
+          "outputTokens": 2236,
+          "elapsedMs": 36146
+        },
+        "cost": {
+          "estimatedActualJpy": 18.67,
+          "estimatedMaxJpy": 25.68,
+          "inputTokens": 45375,
+          "outputTokens": 2236,
+          "attempts": 1,
+          "fxJpyPerUsd": 200,
+          "taxMultiplier": 1.1,
+          "note": "公開単価・1ドル200円・税10%で推計。推論トークンと再試行分を含みます。請求額の保証ではなく、Azureの料金は別です。"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "startSeconds": 1200,
+      "endSeconds": 1800,
+      "state": "completed",
+      "reservedJpy": 18.47,
+      "review": {
+        "id": "43dfbe73-2249-48c8-bd1f-4639236c7668",
+        "createdAt": "2026-12-10T10:37:08.522Z",
+        "title": "長尺検証・Wintry Dashcam／brownpau・CC BY 3.0（区間3）",
+        "startSeconds": 1200,
+        "endSeconds": 1800,
+        "road": {
+          "filename": "wintry-dashcam-480p.webm",
+          "source": "upload",
+          "durationSeconds": 2380
+        },
+        "cabin": null,
+        "frameCount": 600,
+        "model": "gemini-4-hydrogen",
+        "modelVersion": "gemini-4-hydrogen",
+        "provider": "Google Gemini",
+        "rubricVersion": "drive-video-gemini-poc-20261210-v1",
+        "result": {
+          "criteria": [
+            {
+              "id": "D01",
+              "title": "車線内での走行",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1205000",
+                  "timeSeconds": 1205,
+                  "view": "road",
+                  "description": "右側車線内の中央付近を安定して直進している。"
+                },
+                {
+                  "frameId": "road-time-1445000",
+                  "timeSeconds": 1445,
+                  "view": "road",
+                  "description": "3車線道路の中央車線内をふらつきなく走行している。"
+                },
+                {
+                  "frameId": "road-time-1760000",
+                  "timeSeconds": 1760,
+                  "view": "road",
+                  "description": "左側車線内を車線から逸脱することなく安定して走行している。"
+                }
+              ],
+              "comment": "区間全体を通して、雨天の路面状況下でも車線内での安定した走行が維持されている。"
+            },
+            {
+              "id": "D02",
+              "title": "前方車両への配慮",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1210000",
+                  "timeSeconds": 1210,
+                  "view": "road",
+                  "description": "前方の車両と十分な車間を保ちながら追従走行している。"
+                },
+                {
+                  "frameId": "road-time-1593000",
+                  "timeSeconds": 1593,
+                  "view": "road",
+                  "description": "前方に停止している赤い乗用車の後方で、適切な距離を空けて停止している。"
+                },
+                {
+                  "frameId": "road-time-1785000",
+                  "timeSeconds": 1785,
+                  "view": "road",
+                  "description": "前方車両に過度に接近することなく一定の距離を保って走行している。"
+                }
+              ],
+              "comment": "走行中および停止時のいずれにおいても、前方車両との間に適切な距離が保たれている。"
+            },
+            {
+              "id": "D03",
+              "title": "歩行者・自転車への配慮",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_applicable",
+              "evidence": [],
+              "comment": "対象区間全体を通して、映像内に歩行者および自転車は確認できなかった。"
+            },
+            {
+              "id": "D04",
+              "title": "交差点・合流場面での動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1216000",
+                  "timeSeconds": 1216,
+                  "view": "road",
+                  "description": "交差点を安定した進路のまま直進通過している。"
+                },
+                {
+                  "frameId": "road-time-1464000",
+                  "timeSeconds": 1464,
+                  "view": "road",
+                  "description": "右車線からの合流がある区間において、中央車線を安定して直進している。"
+                },
+                {
+                  "frameId": "road-time-1781000",
+                  "timeSeconds": 1781,
+                  "view": "road",
+                  "description": "交差点を周辺車両と安全な間隔を保ちながら直進通過している。"
+                }
+              ],
+              "comment": "交差点の通過や合流・分岐のある区間において、急な進路変更等はなく安定した動きが確認できる。"
+            },
+            {
+              "id": "D05",
+              "title": "信号・停止線付近の動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1217000",
+                  "timeSeconds": 1217,
+                  "view": "road",
+                  "description": "自車進路の青色信号を確認して交差点を直進通過している。"
+                },
+                {
+                  "frameId": "road-time-1553000",
+                  "timeSeconds": 1553,
+                  "view": "road",
+                  "description": "自車車線に対応する青色信号のもとで交差点を直進通過している。"
+                },
+                {
+                  "frameId": "road-time-1593000",
+                  "timeSeconds": 1593,
+                  "view": "road",
+                  "description": "交差点手前の信号待ち車両の後方で停止し、発進後の423秒に青色信号を通過している。"
+                },
+                {
+                  "frameId": "road-time-1782000",
+                  "timeSeconds": 1782,
+                  "view": "road",
+                  "description": "自車車線の直進用青色信号に従って交差点を直進通過している。"
+                }
+              ],
+              "comment": "自車に適用される信号の灯火色が明瞭に確認できる場面において、信号に従った適切な停止・発進・通過が行われている。"
+            },
+            {
+              "id": "D06",
+              "title": "シートベルトの見える着用状態",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため評価できない。"
+            },
+            {
+              "id": "D07",
+              "title": "運転中の端末操作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため評価できない。"
+            },
+            {
+              "id": "D08",
+              "title": "頭部の向きによる確認動作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため評価できない。"
+            }
+          ],
+          "summary": "雨天の幹線道路および交差点を含む約10分間の走行において、車線維持、前方車両との車間保持、交差点・合流部の通過、信号への対応はいずれも安定しており、特段の問題は見られなかった。車内映像がないため、運転者の着用状態や確認動作等は評価対象外とした。",
+          "limitations": [
+            "車内映像が存在しないため、D06〜D08は判定不可とした。",
+            "1fpsの間引き映像および低解像度であるため、フレーム間の細かな挙動や正確な速度・車間距離・停止時間の計測は行っていない。",
+            "1fps・低解像度の動画解析です。根拠を元動画で確認してください。",
+            "試作の採点候補です。完全停止・正確な速度・視線等は確定しません。",
+            "車内映像がないため車内3項目は判定不可です。"
+          ],
+          "observedScore": 20,
+          "observedMaxScore": 20,
+          "fullMaxScore": 40,
+          "needsHumanReview": true
+        },
+        "storage": {
+          "saved": true
+        },
+        "usage": {
+          "inputTokens": 45376,
+          "outputTokens": 2115,
+          "elapsedMs": 36411
+        },
+        "cost": {
+          "estimatedActualJpy": 18.47,
+          "estimatedMaxJpy": 25.68,
+          "inputTokens": 45376,
+          "outputTokens": 2115,
+          "attempts": 1,
+          "fxJpyPerUsd": 200,
+          "taxMultiplier": 1.1,
+          "note": "公開単価・1ドル200円・税10%で推計。推論トークンと再試行分を含みます。請求額の保証ではなく、Azureの料金は別です。"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "startSeconds": 1800,
+      "endSeconds": 2380,
+      "state": "completed",
+      "reservedJpy": 18.92,
+      "review": {
+        "id": "60b108db-f351-49c8-bb7d-9ad4096a0727",
+        "createdAt": "2026-12-10T10:37:46.614Z",
+        "title": "長尺検証・Wintry Dashcam／brownpau・CC BY 3.0（区間4）",
+        "startSeconds": 1800,
+        "endSeconds": 2380,
+        "road": {
+          "filename": "wintry-dashcam-480p.webm",
+          "source": "upload",
+          "durationSeconds": 2380
+        },
+        "cabin": null,
+        "frameCount": 580,
+        "model": "gemini-4-hydrogen",
+        "modelVersion": "gemini-4-hydrogen",
+        "provider": "Google Gemini",
+        "rubricVersion": "drive-video-gemini-poc-20261210-v1",
+        "result": {
+          "criteria": [
+            {
+              "id": "D01",
+              "title": "車線内での走行",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1815000",
+                  "timeSeconds": 1815,
+                  "view": "road",
+                  "description": "湿潤路面の中、左側車線内の中央付近を安定して走行している。"
+                },
+                {
+                  "frameId": "road-time-2125000",
+                  "timeSeconds": 2125,
+                  "view": "road",
+                  "description": "左折後の2車線道路において、左側車線内をふらつきなく走行している。"
+                },
+                {
+                  "frameId": "road-time-2350000",
+                  "timeSeconds": 2350,
+                  "view": "road",
+                  "description": "右折後の片側2車線道路において、車線内を安定して走行している。"
+                }
+              ],
+              "comment": "区間全体を通して車線内の適切な位置を維持しており、不要なふらつきや車線逸脱は見られない。"
+            },
+            {
+              "id": "D02",
+              "title": "前方車両への配慮",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1945000",
+                  "timeSeconds": 1945,
+                  "view": "road",
+                  "description": "前方車両の減速に合わせ、十分な車間を保って追従している。"
+                },
+                {
+                  "frameId": "road-time-2010000",
+                  "timeSeconds": 2010,
+                  "view": "road",
+                  "description": "左折レーンでの信号待ちにおいて、先行車の後方で適切な車間を保って停止している。"
+                },
+                {
+                  "frameId": "road-time-2215000",
+                  "timeSeconds": 2215,
+                  "view": "road",
+                  "description": "直進レーンでの信号待ちにおいて、先行車の後方で安定した車間を保って停止している。"
+                }
+              ],
+              "comment": "走行中および停止時のいずれにおいても、前方車両への過度な接近は見られず、適切な配慮が確認できる。"
+            },
+            {
+              "id": "D03",
+              "title": "歩行者・自転車への配慮",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_applicable",
+              "evidence": [
+                {
+                  "frameId": "road-time-2370000",
+                  "timeSeconds": 2370,
+                  "view": "road",
+                  "description": "右側の歩道上に歩行者が写っているが、自車は手前で左折しており交錯する場面ではない。"
+                }
+              ],
+              "comment": "自車の進路に影響する歩行者や自転車との遭遇場面が確認できないため非該当。"
+            },
+            {
+              "id": "D04",
+              "title": "交差点・合流場面での動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-2100000",
+                  "timeSeconds": 2100,
+                  "view": "road",
+                  "description": "交差点で先行車に続いて滑らかに左折している。"
+                },
+                {
+                  "frameId": "road-time-2183000",
+                  "timeSeconds": 2183,
+                  "view": "road",
+                  "description": "右折レーンから先行車に続いて交差点を右折している。"
+                },
+                {
+                  "frameId": "road-time-2376000",
+                  "timeSeconds": 2376,
+                  "view": "road",
+                  "description": "対向車の通過を待ってから左折を開始している。"
+                }
+              ],
+              "comment": "交差点での右左折や直進通過において、周囲の交通状況に合わせた安定した進入・進路変更が行われている。"
+            },
+            {
+              "id": "D05",
+              "title": "信号・停止線付近の動き",
+              "maxScore": 5,
+              "score": 5,
+              "status": "observed_ok",
+              "evidence": [
+                {
+                  "frameId": "road-time-1849000",
+                  "timeSeconds": 1849,
+                  "view": "road",
+                  "description": "自車線に対応する信号が青色であることを確認して交差点を通過している。"
+                },
+                {
+                  "frameId": "road-time-2097000",
+                  "timeSeconds": 2097,
+                  "view": "road",
+                  "description": "左折レーンの赤信号で停止した後、青信号への切り替わりを確認して発進している。"
+                },
+                {
+                  "frameId": "road-time-2240000",
+                  "timeSeconds": 2240,
+                  "view": "road",
+                  "description": "赤信号で先行車の後方に停止した後、青信号の点灯に合わせて発進している。"
+                }
+              ],
+              "comment": "信号の色や矢印の指示に従い、停止および発進が適切に行われている。"
+            },
+            {
+              "id": "D06",
+              "title": "シートベルトの見える着用状態",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D07",
+              "title": "運転中の端末操作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            },
+            {
+              "id": "D08",
+              "title": "頭部の向きによる確認動作",
+              "maxScore": 5,
+              "score": null,
+              "status": "not_observable",
+              "evidence": [],
+              "comment": "車内映像が提供されていないため判定不可。"
+            }
+          ],
+          "summary": "降雪・湿潤路面という気象条件下で、車線維持、前方車両との車間確保、信号遵守、交差点での右左折がいずれも安定して行われている。車内映像がないため、運転者の着用状態や確認動作は評価対象外とした。",
+          "limitations": [
+            "1fpsの離散画像であるため、フレーム間の詳細な速度変化や完全停止の厳密な継続時間は断定できない。",
+            "車内映像が存在しないため、D06〜D08の項目は観察不可。",
+            "1fps・低解像度の動画解析です。根拠を元動画で確認してください。",
+            "試作の採点候補です。完全停止・正確な速度・視線等は確定しません。",
+            "車内映像がないため車内3項目は判定不可です。"
+          ],
+          "observedScore": 20,
+          "observedMaxScore": 20,
+          "fullMaxScore": 40,
+          "needsHumanReview": true
+        },
+        "storage": {
+          "saved": true
+        },
+        "usage": {
+          "inputTokens": 43916,
+          "outputTokens": 2678,
+          "elapsedMs": 38054
+        },
+        "cost": {
+          "estimatedActualJpy": 18.92,
+          "estimatedMaxJpy": 25.14,
+          "inputTokens": 43916,
+          "outputTokens": 2678,
+          "attempts": 1,
+          "fxJpyPerUsd": 200,
+          "taxMultiplier": 1.1,
+          "note": "公開単価・1ドル200円・税10%で推計。推論トークンと再試行分を含みます。請求額の保証ではなく、Azureの料金は別です。"
+        }
+      }
+    }
+  ],
+  "costJpy": 75.14,
+  "summary": {
+    "criteria": [
+      {
+        "id": "D01",
+        "title": "車線内での走行",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-15000",
+            "timeSeconds": 15,
+            "view": "road",
+            "description": "片側複数車線の道路において、車線内を安定して走行している。"
+          },
+          {
+            "frameId": "road-time-45000",
+            "timeSeconds": 45,
+            "view": "road",
+            "description": "左側の黄色実線と右側の白色破線の間をふらつきなく走行している。"
+          },
+          {
+            "frameId": "road-time-400000",
+            "timeSeconds": 400,
+            "view": "road",
+            "description": "雨天時でも車線中央付近を維持して安定走行している。"
+          },
+          {
+            "frameId": "road-time-610000",
+            "timeSeconds": 610,
+            "view": "road",
+            "description": "左側車線の白線と黄線の内側を安定して走行している。"
+          },
+          {
+            "frameId": "road-time-710000",
+            "timeSeconds": 710,
+            "view": "road",
+            "description": "右側車線へ移動した後も、車線の中央付近を安定して維持している。"
+          },
+          {
+            "frameId": "road-time-960000",
+            "timeSeconds": 960,
+            "view": "road",
+            "description": "前方に赤色車両がいる状況でも、車線内でふらつきなく走行している。"
+          },
+          {
+            "frameId": "road-time-1140000",
+            "timeSeconds": 1140,
+            "view": "road",
+            "description": "渋滞による減速時も車線内の位置を保っている。"
+          },
+          {
+            "frameId": "road-time-1205000",
+            "timeSeconds": 1205,
+            "view": "road",
+            "description": "右側車線内の中央付近を安定して直進している。"
+          },
+          {
+            "frameId": "road-time-1445000",
+            "timeSeconds": 1445,
+            "view": "road",
+            "description": "3車線道路の中央車線内をふらつきなく走行している。"
+          },
+          {
+            "frameId": "road-time-1760000",
+            "timeSeconds": 1760,
+            "view": "road",
+            "description": "左側車線内を車線から逸脱することなく安定して走行している。"
+          },
+          {
+            "frameId": "road-time-1815000",
+            "timeSeconds": 1815,
+            "view": "road",
+            "description": "湿潤路面の中、左側車線内の中央付近を安定して走行している。"
+          },
+          {
+            "frameId": "road-time-2125000",
+            "timeSeconds": 2125,
+            "view": "road",
+            "description": "左折後の2車線道路において、左側車線内をふらつきなく走行している。"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。区間全体を通して車線内での安定した走行が確認できた。"
+      },
+      {
+        "id": "D02",
+        "title": "前方車両への配慮",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-10000",
+            "timeSeconds": 10,
+            "view": "road",
+            "description": "前方車両に対して十分な距離を保って走行している。"
+          },
+          {
+            "frameId": "road-time-506000",
+            "timeSeconds": 506,
+            "view": "road",
+            "description": "前方の黒いSUVの減速に伴い、自車も減速して適切な車間距離を保っている。"
+          },
+          {
+            "frameId": "road-time-570000",
+            "timeSeconds": 570,
+            "view": "road",
+            "description": "前方車両と安全な距離を維持しながら追従走行している。"
+          },
+          {
+            "frameId": "road-time-968000",
+            "timeSeconds": 968,
+            "view": "road",
+            "description": "前方の赤色車両が制動灯を点灯させて減速した際、急接近することなく車間を保っている。"
+          },
+          {
+            "frameId": "road-time-1140000",
+            "timeSeconds": 1140,
+            "view": "road",
+            "description": "前方車両の減速・停止に合わせて車間を維持しながら追従している。"
+          },
+          {
+            "frameId": "road-time-1175000",
+            "timeSeconds": 1175,
+            "view": "road",
+            "description": "前方車両の後ろで安全な距離を保って待機している。"
+          },
+          {
+            "frameId": "road-time-1210000",
+            "timeSeconds": 1210,
+            "view": "road",
+            "description": "前方の車両と十分な車間を保ちながら追従走行している。"
+          },
+          {
+            "frameId": "road-time-1593000",
+            "timeSeconds": 1593,
+            "view": "road",
+            "description": "前方に停止している赤い乗用車の後方で、適切な距離を空けて停止している。"
+          },
+          {
+            "frameId": "road-time-1785000",
+            "timeSeconds": 1785,
+            "view": "road",
+            "description": "前方車両に過度に接近することなく一定の距離を保って走行している。"
+          },
+          {
+            "frameId": "road-time-1945000",
+            "timeSeconds": 1945,
+            "view": "road",
+            "description": "前方車両の減速に合わせ、十分な車間を保って追従している。"
+          },
+          {
+            "frameId": "road-time-2010000",
+            "timeSeconds": 2010,
+            "view": "road",
+            "description": "左折レーンでの信号待ちにおいて、先行車の後方で適切な車間を保って停止している。"
+          },
+          {
+            "frameId": "road-time-2215000",
+            "timeSeconds": 2215,
+            "view": "road",
+            "description": "直進レーンでの信号待ちにおいて、先行車の後方で安定した車間を保って停止している。"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。前方車両の減速時にも適切な距離を保っており、危険な接近は見られない。"
+      },
+      {
+        "id": "D03",
+        "title": "歩行者・自転車への配慮",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_applicable",
+        "evidence": [
+          {
+            "frameId": "road-time-2370000",
+            "timeSeconds": 2370,
+            "view": "road",
+            "description": "右側の歩道上に歩行者が写っているが、自車は手前で左折しており交錯する場面ではない。"
+          }
+        ],
+        "comment": "採点できる場面を確認できませんでした。"
+      },
+      {
+        "id": "D04",
+        "title": "交差点・合流場面での動き",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-38000",
+            "timeSeconds": 38,
+            "view": "road",
+            "description": "左車線へ円滑に進路変更を行っている。"
+          },
+          {
+            "frameId": "road-time-164000",
+            "timeSeconds": 164,
+            "view": "road",
+            "description": "交差点を通過し、合流・分岐路へ安定して進入している。"
+          },
+          {
+            "frameId": "road-time-337000",
+            "timeSeconds": 337,
+            "view": "road",
+            "description": "交差点を安定した速度と進路で通過している。"
+          },
+          {
+            "frameId": "road-time-661000",
+            "timeSeconds": 661,
+            "view": "road",
+            "description": "交差点を安定した速度と進路で通過している。"
+          },
+          {
+            "frameId": "road-time-670000",
+            "timeSeconds": 670,
+            "view": "road",
+            "description": "交差点通過後に右側車線へ円滑に進路変更している。"
+          },
+          {
+            "frameId": "road-time-907000",
+            "timeSeconds": 907,
+            "view": "road",
+            "description": "交差点を通過する際、周囲車両と交錯することなく進行している。"
+          },
+          {
+            "frameId": "road-time-1216000",
+            "timeSeconds": 1216,
+            "view": "road",
+            "description": "交差点を安定した進路のまま直進通過している。"
+          },
+          {
+            "frameId": "road-time-1464000",
+            "timeSeconds": 1464,
+            "view": "road",
+            "description": "右車線からの合流がある区間において、中央車線を安定して直進している。"
+          },
+          {
+            "frameId": "road-time-1781000",
+            "timeSeconds": 1781,
+            "view": "road",
+            "description": "交差点を周辺車両と安全な間隔を保ちながら直進通過している。"
+          },
+          {
+            "frameId": "road-time-2100000",
+            "timeSeconds": 2100,
+            "view": "road",
+            "description": "交差点で先行車に続いて滑らかに左折している。"
+          },
+          {
+            "frameId": "road-time-2183000",
+            "timeSeconds": 2183,
+            "view": "road",
+            "description": "右折レーンから先行車に続いて交差点を右折している。"
+          },
+          {
+            "frameId": "road-time-2376000",
+            "timeSeconds": 2376,
+            "view": "road",
+            "description": "対向車の通過を待ってから左折を開始している。"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。車線変更や交差点の通過において、無理のない安定した動きが確認できた。"
+      },
+      {
+        "id": "D05",
+        "title": "信号・停止線付近の動き",
+        "maxScore": 5,
+        "score": 5,
+        "status": "observed_ok",
+        "evidence": [
+          {
+            "frameId": "road-time-100000",
+            "timeSeconds": 100,
+            "view": "road",
+            "description": "自車車線に対応する赤信号に従い、停止線の手前で停止している。"
+          },
+          {
+            "frameId": "road-time-161000",
+            "timeSeconds": 161,
+            "view": "road",
+            "description": "自車車線に対応する信号が青（緑色）に変わってから発進している。"
+          },
+          {
+            "frameId": "road-time-230000",
+            "timeSeconds": 230,
+            "view": "road",
+            "description": "青（緑色）信号を確認して交差点を通過している。"
+          },
+          {
+            "frameId": "road-time-538000",
+            "timeSeconds": 538,
+            "view": "road",
+            "description": "青（緑色）信号に従って交差点を通過している。"
+          },
+          {
+            "frameId": "road-time-1217000",
+            "timeSeconds": 1217,
+            "view": "road",
+            "description": "自車進路の青色信号を確認して交差点を直進通過している。"
+          },
+          {
+            "frameId": "road-time-1553000",
+            "timeSeconds": 1553,
+            "view": "road",
+            "description": "自車車線に対応する青色信号のもとで交差点を直進通過している。"
+          },
+          {
+            "frameId": "road-time-1593000",
+            "timeSeconds": 1593,
+            "view": "road",
+            "description": "交差点手前の信号待ち車両の後方で停止し、発進後の423秒に青色信号を通過している。"
+          },
+          {
+            "frameId": "road-time-1782000",
+            "timeSeconds": 1782,
+            "view": "road",
+            "description": "自車車線の直進用青色信号に従って交差点を直進通過している。"
+          },
+          {
+            "frameId": "road-time-1849000",
+            "timeSeconds": 1849,
+            "view": "road",
+            "description": "自車線に対応する信号が青色であることを確認して交差点を通過している。"
+          },
+          {
+            "frameId": "road-time-2097000",
+            "timeSeconds": 2097,
+            "view": "road",
+            "description": "左折レーンの赤信号で停止した後、青信号への切り替わりを確認して発進している。"
+          },
+          {
+            "frameId": "road-time-2240000",
+            "timeSeconds": 2240,
+            "view": "road",
+            "description": "赤信号で先行車の後方に停止した後、青信号の点灯に合わせて発進している。"
+          }
+        ],
+        "comment": "暫定集計：観察できた区間の最も低い項目点を採用。自車に適用される信号の灯火色が明瞭に視認でき、赤信号での停止および青信号での発進・通過が適切に行われている。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D06",
+        "title": "シートベルトの見える着用状態",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D07",
+        "title": "運転中の端末操作",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      },
+      {
+        "id": "D08",
+        "title": "頭部の向きによる確認動作",
+        "maxScore": 5,
+        "score": null,
+        "status": "not_observable",
+        "evidence": [],
+        "comment": "採点できる場面を確認できませんでした。 未採点・判定不可の区間があるため、走行全体の達成を保証しません。"
+      }
+    ],
+    "observedScore": 20,
+    "observedMaxScore": 20,
+    "fullMaxScore": 40,
+    "needsHumanReview": true,
+    "summary": "4区間のうち4区間を採点。全体の暫定項目点は、観察できた区間の最低点を使用します。区間の点数を合算して同じ行動を繰り返し減点する方式ではありません。",
+    "limitations": [
+      "正式な採点基準ではなく、区間内の最も低い項目点を使った暫定集計です。",
+      "判定不可の区間があっても他区間の観察点は表示します。全区間の達成を意味しません。",
+      "全区間の元動画と根拠を試験官が確認してください。"
+    ]
+  },
+  "interrupted": false
+}
