@@ -21,6 +21,8 @@
 # misc
 .DS_Store
 *.pem
+APIKEY.txt
+apikey.txt
 
 # debug
 npm-debug.log*

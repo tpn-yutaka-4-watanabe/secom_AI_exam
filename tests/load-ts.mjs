@@ -10,6 +10,9 @@ async function moduleUrl(url) {
     const relative = match[1].endsWith(".json") ? match[1] : match[1] + ".ts";
     js = js.replace(match[0], `from ${JSON.stringify(await moduleUrl(new URL(relative, url)))}`);
   }
+  for (const match of [...js.matchAll(/from\s+["']([^./][^"']*)["']/g)]) {
+    if (!match[1].startsWith("node:")) js = js.replace(match[0], `from ${JSON.stringify(import.meta.resolve(match[1]))}`);
+  }
   const result = `data:text/javascript;base64,${Buffer.from(js).toString("base64")}`;
   cache.set(url.href, result);
   return result;
