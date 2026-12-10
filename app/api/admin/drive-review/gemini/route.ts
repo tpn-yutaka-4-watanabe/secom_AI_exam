@@ -32,6 +32,8 @@ export async function GET(request: Request) {
       return Response.json({ job: sample.job }, { headers: { "Cache-Control": "no-store" } });
     }
     if (jobId) {
+      const saved = GEMINI_SAVED_SAMPLES.find(s => s.job.id === jobId);
+      if (saved) return Response.json({ job: saved.job }, { headers: { "Cache-Control": "no-store" } });
       const record = await readGeminiRecord<GeminiDriveJob>("jobs", jobId);
       if (!record) return Response.json({ error: "受付番号が見つかりません。" }, { status: 404 });
       if (record.data.state === "queued") start(jobId);
